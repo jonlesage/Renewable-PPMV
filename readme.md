@@ -17,6 +17,7 @@ To run this demo:
     - Measured data is in the "SolarInverter_TestData.xlsx" file to view
     - Open the "SolarInverter_VFreplay.slx" model
     - Using the buttons in the model, select "Load Test Data" to import the XLS data
+      (the file picker can select a workbook outside the current folder; cancelling returns no experiments).
     - Double-click the "Load Parameters" button to import the initial parameters
     - Double-click the "Load Flow" button to initialize the model with the field data
     - You can push the "Run" button in Simulink to see the comparison between simulation and field data. Notice the mismatch.
@@ -26,6 +27,20 @@ To run this demo:
 
 ## Video Walkthrough of Example:
 For more information and a video walk-through, these examples are used in the "Renewable Energy Power Plant Model Validation" video: https://www.mathworks.com/videos/renewable-energy-power-plant-model-validation-1572378243901.html
+
+## Import Regression Tests
+
+From the repository root in MATLAB, run:
+
+```matlab
+results = runtests(fullfile(pwd, 'tests', 'test_importTestsForPPMV.m'));
+assertSuccess(results);
+```
+
+These tests read the bundled measured-data workbook with the real importer,
+including all three worksheets, explicit paths, selecting a workbook outside
+the current folder, and cancelling selection. Only the interactive file dialog
+is replaced during testing; no Simulink simulation or hardware is required.
 
 ## Toolbox Requirements:
 
