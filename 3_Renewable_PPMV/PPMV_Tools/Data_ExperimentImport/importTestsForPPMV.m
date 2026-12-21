@@ -1,10 +1,16 @@
 function Exp = importTestsForPPMV(fileName)
 % Reader file that parses an Excel file
+% Omitting fileName opens a file picker. Cancelling returns an empty cell array.
 
 % [Time Input1 Input2 ... OutputN]
 
 if ~exist('fileName','var')
-    fileName = uigetfile('*.xlsx');
+    [fileName, pathName] = uigetfile('*.xlsx');
+    if isequal(fileName, 0)
+        Exp = {};
+        return;
+    end
+    fileName = fullfile(pathName, fileName);
 end
 
 [~,sheets] = xlsfinfo(fileName);
